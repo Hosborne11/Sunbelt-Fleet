@@ -4,7 +4,6 @@ import 'leaflet/dist/leaflet.css'
 import { Radio } from 'lucide-react'
 import { machineIcon } from '../lib/mapIcons'
 import { reportingMeta, timeAgo, fmtHours, fmtPct } from '../lib/telematics'
-import LinkStatus from './LinkStatus'
 
 const n = (v) => (v == null ? null : Number(v))
 const fmtTons = (v) => (v == null ? '—' : `${Number(v).toLocaleString(undefined, { maximumFractionDigits: 1 })} t`)
@@ -32,7 +31,7 @@ function productionSummary(usage) {
 }
 
 // Live telematics for one machine: current metrics, recent trail, daily usage.
-export default function TelematicsPanel({ asset, telematics, usage, trail, siteTime = [], onLinked }) {
+export default function TelematicsPanel({ asset, telematics, usage, trail, siteTime = [] }) {
   if (asset.status === 'retired' && asset.telematics_asset_id) {
     return (
       <div className="rounded border border-graphite-700 bg-graphite-800/40">
@@ -51,7 +50,10 @@ export default function TelematicsPanel({ asset, telematics, usage, trail, siteT
           <Radio size={16} strokeWidth={1.75} className="text-ink-500" />
           Telematics
         </div>
-        <LinkStatus asset={asset} onLinked={onLinked} />
+        <p className="mt-1.5 text-sm text-ink-500">
+          Not linked. A machine links automatically when its serial number matches a John Deere, Hitachi
+          or Bell unit. The full PIN or just the last digits both work.
+        </p>
       </div>
     )
   }

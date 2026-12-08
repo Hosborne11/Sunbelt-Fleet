@@ -1,12 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowDown, ArrowUp, Gauge, Hourglass, Pencil, Plus, RadioTower, Search, TriangleAlert, Wrench, X } from 'lucide-react'
+import { ArrowDown, ArrowUp, Gauge, Hourglass, Pencil, Plus, Search, TriangleAlert, Wrench, X } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import { iconFor } from '../lib/categoryIcons'
 import StatusBadge from '../components/StatusBadge'
 import AssetDrawer from '../components/AssetDrawer'
-import NewMachinesDrawer from '../components/NewMachinesDrawer'
-import { fetchNewUnits, linkAsset, prefillFromUnit, SOURCE_SHORT } from '../lib/linking'
 import MapView from '../components/MapView'
 import MaintenancePlanDrawer from '../components/MaintenancePlanDrawer'
 import { DUE_SOON_HOURS, fmtDate } from '../lib/maintenanceDue'
@@ -54,11 +52,6 @@ export default function AssetsPage() {
   const [selectedId, setSelectedId] = useState(null)
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [editingAsset, setEditingAsset] = useState(null)
-  // Machines the telematics feeds send that aren't in Fleet yet
-  const [newUnits, setNewUnits] = useState([])
-  const [reviewOpen, setReviewOpen] = useState(false)
-  const [fromUnit, setFromUnit] = useState(null) // unit being added through the asset form
-  const [prefill, setPrefill] = useState(null)
 
   const [split, setSplit] = useState(() => {
     const saved = Number(window.localStorage.getItem(SPLIT_KEY))
@@ -89,7 +82,6 @@ export default function AssetsPage() {
     setJobsites(jobsiteRes.data || [])
     setTelematics(telRes.map)
     setLoading(false)
-    fetchNewUnits().then(({ units }) => setNewUnits(units))
   }, [])
 
   useEffect(() => {
@@ -203,16 +195,6 @@ export default function AssetsPage() {
 
   function openAdd() {
     setEditingAsset(null)
-    setFromUnit(null)
-    setPrefill(null)
-    setDrawerOpen(true)
-  }
-  // "Add to Fleet" from the new-machines list: the form starts filled in, and saving links the unit
-  function openAddFromUnit(unit) {
-    setReviewOpen(false)
-    setEditingAsset(null)
-    setFromUnit(unit)
-    setPrefill(prefillFromUnit(unit, categories))
     setDrawerOpen(true)
   }
   function openEdit(asset) {
@@ -222,17 +204,8 @@ export default function AssetsPage() {
   function closeDrawer() {
     setDrawerOpen(false)
     setEditingAsset(null)
-    setFromUnit(null)
-    setPrefill(null)
   }
-  async function onSaved(savedId) {
-    if (fromUnit && savedId) {
-      try {
-        await linkAsset(savedId, fromUnit.telematics_asset_id)
-      } catch (e) {
-        setError(`Saved, but couldn't link it to ${fromUnit.name}: ${e.message}`)
-      }
-    }
+  function onSaved() {
     closeDrawer()
     loadAll()
   }
@@ -321,16 +294,6 @@ export default function AssetsPage() {
             <TriangleAlert size={14} />
             Needs attention: {attnCount}
           </button>
-          {newUnits.length > 0 && (
-            <button
-              onClick={() => setReviewOpen(true)}
-              className="flex items-center gap-1.5 rounded border border-amber-400/50 px-2.5 py-1.5 text-sm text-amber-400 hover:bg-amber-400/10"
-              title="Machines your telematics feeds are sending that aren't in Fleet yet"
-            >
-              <RadioTower size={14} />
-              New from telematics: {newUnits.length}
-            </button>
-          )}
           {hasFilters && (
             <button
               onClick={() => { setSearch(''); setJobsiteFilter(''); setCategoryFilter(''); setStatusFilter(''); setCrewFilter(''); setPmOnly(false); setAttnOnly(false) }}
@@ -402,7 +365,7 @@ export default function AssetsPage() {
                   </thead>
                   <tbody>
                     {filtered.map((a) => {
-                      const Icon = iconFor(a.category?.icon, a.category?.name)
+                      const Icon = iconFor(a.category?.icon)
                       const t = telematics[a.id]
                       const selected = a.id === selectedId
                       return (
@@ -521,21 +484,11 @@ export default function AssetsPage() {
       {drawerOpen && (
         <AssetDrawer
           asset={editingAsset}
-          prefill={prefill}
-          note={fromUnit ? `Saving links this machine to ${fromUnit.name} (${SOURCE_SHORT[fromUnit.source_code] || fromUnit.source_name}). Check the asset #, crew and T&M rate.` : null}
           categories={categories}
           jobsites={jobsites}
           onClose={closeDrawer}
           onSaved={onSaved}
           onDeleted={onSaved}
-        />
-      )}
-
-      {reviewOpen && (
-        <NewMachinesDrawer
-          onClose={() => setReviewOpen(false)}
-          onAdd={openAddFromUnit}
-          onChanged={loadAll}
         />
       )}
     </div>

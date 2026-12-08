@@ -244,7 +244,7 @@ export default function AssetDetailPage() {
     )
   }
 
-  const Icon = iconFor(asset.category?.icon, asset.category?.name)
+  const Icon = iconFor(asset.category?.icon)
   const warrantyActive = asset.warranty_expiration && asset.warranty_expiration >= new Date().toISOString().slice(0, 10)
 
   return (
@@ -339,7 +339,7 @@ export default function AssetDetailPage() {
       )}
 
       <div className="px-6 pt-6">
-        <TelematicsPanel asset={asset} telematics={telematics} usage={usage} trail={trail} siteTime={siteTime} onLinked={loadAll} />
+        <TelematicsPanel asset={asset} telematics={telematics} usage={usage} trail={trail} siteTime={siteTime} />
       </div>
 
       <div className="grid grid-cols-1 gap-6 px-6 py-6 lg:grid-cols-2">
