@@ -1,0 +1,101 @@
+// Machine-type line icons, drawn on lucide's 24 x 24 grid so they sit alongside its icons.
+// Each icon is a list of [element, attributes]; strokes use currentColor.
+export const MACHINE_ICON_DATA = {
+  excavator: [
+    ['rect', { x: 2, y: 17, width: 12, height: 4, rx: 2 }],
+    ['path', { d: 'M3 17v-4h9v4' }],
+    ['path', { d: 'M7 13V9h3l1.5 4' }],
+    ['path', { d: 'M11 12l5-7 4.5 6' }],
+    ['path', { d: 'M20.5 11l1.5 3.5-3.5 1.5' }],
+  ],
+  dozer: [
+    ['rect', { x: 2, y: 16, width: 13, height: 5, rx: 2.5 }],
+    ['path', { d: 'M3 16v-4h10v4' }],
+    ['path', { d: 'M5 12V7h5v5' }],
+    ['path', { d: 'M13 14h5' }],
+    ['path', { d: 'M20 9c-1.5 4-1.5 8 0 12' }],
+  ],
+  'skid-steer': [
+    ['circle', { cx: 6, cy: 18, r: 2.5 }],
+    ['circle', { cx: 13, cy: 18, r: 2.5 }],
+    ['path', { d: 'M3.5 16.5V8h6l2.5 4h3v4.5' }],
+    ['path', { d: 'M5 8l12 4' }],
+    ['path', { d: 'M17 9.5h4l-1 6h-3z' }],
+  ],
+  'wheel-loader': [
+    ['circle', { cx: 6, cy: 18, r: 3 }],
+    ['circle', { cx: 15.5, cy: 18, r: 3 }],
+    ['path', { d: 'M2.5 15v-4h4V6h5v9' }],
+    ['path', { d: 'M11.5 11.5l6 2' }],
+    ['path', { d: 'M18 9l4 .5-.5 6h-3.5z' }],
+  ],
+  backhoe: [
+    ['circle', { cx: 8, cy: 18, r: 3 }],
+    ['circle', { cx: 17, cy: 18.5, r: 2.5 }],
+    ['path', { d: 'M6 15V7h5v8h6' }],
+    ['path', { d: 'M14 15l5-1.5' }],
+    ['path', { d: 'M19 11h3l-.5 4H19z' }],
+    ['path', { d: 'M6 12L3 5 1.5 10' }],
+  ],
+  roller: [
+    ['circle', { cx: 16.5, cy: 16, r: 5 }],
+    ['circle', { cx: 16.5, cy: 16, r: 1.5 }],
+    ['circle', { cx: 4.5, cy: 18.5, r: 2.5 }],
+    ['path', { d: 'M2 16v-4h7V5' }],
+    ['path', { d: 'M5 5h7' }],
+    ['path', { d: 'M11 5v6' }],
+    ['path', { d: 'M9 12h2.5' }],
+  ],
+  adt: [
+    ['circle', { cx: 4.5, cy: 18.5, r: 2.5 }],
+    ['circle', { cx: 10, cy: 18.5, r: 2.5 }],
+    ['circle', { cx: 19, cy: 18.5, r: 2.5 }],
+    ['path', { d: 'M1.5 15l1-8h11.5v8z' }],
+    ['path', { d: 'M15 15V9h4l2.5 3v3' }],
+  ],
+  'dump-truck': [
+    ['circle', { cx: 5, cy: 18, r: 2 }],
+    ['circle', { cx: 10, cy: 18, r: 2 }],
+    ['circle', { cx: 18.5, cy: 18, r: 2 }],
+    ['path', { d: 'M2 15V8h12v7' }],
+    ['path', { d: 'M15 15V9.5h3.5l3 3.5v2' }],
+    ['path', { d: 'M2 15h20' }],
+  ],
+  pickup: [
+    ['circle', { cx: 6.5, cy: 17, r: 2 }],
+    ['circle', { cx: 17.5, cy: 17, r: 2 }],
+    ['path', { d: 'M4.5 17H2v-5h9l1.5-4h5l2.5 4h2v5h-2.5' }],
+    ['path', { d: 'M8.5 17h7' }],
+    ['path', { d: 'M13.5 12h5' }],
+  ],
+  trailer: [
+    ['circle', { cx: 13.5, cy: 17.5, r: 2 }],
+    ['circle', { cx: 18.5, cy: 17.5, r: 2 }],
+    ['rect', { x: 7, y: 12, width: 15, height: 3, rx: 0.5 }],
+    ['path', { d: 'M7 13.5H2' }],
+    ['path', { d: 'M9 15v4' }],
+  ],
+  grader: [
+    ['circle', { cx: 4, cy: 18, r: 2.5 }],
+    ['circle', { cx: 18.5, cy: 18, r: 3 }],
+    ['path', { d: 'M4 15.5L7 10h8' }],
+    ['path', { d: 'M15 14V6h5v8' }],
+    ['path', { d: 'M8 19l5-1.5' }],
+    ['path', { d: 'M10.5 10v7.5' }],
+  ],
+}
+
+// Display names for the picker
+export const MACHINE_ICON_LABELS = {
+  excavator: 'Excavator',
+  dozer: 'Dozer',
+  'skid-steer': 'Skid steer / CTL',
+  'wheel-loader': 'Wheel loader',
+  backhoe: 'Backhoe',
+  roller: 'Roller',
+  adt: 'Articulated truck',
+  'dump-truck': 'Dump truck',
+  pickup: 'Pickup / work truck',
+  trailer: 'Trailer',
+  grader: 'Motor grader',
+}
