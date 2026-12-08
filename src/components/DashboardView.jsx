@@ -101,7 +101,7 @@ export default function DashboardView({ assets, categories, jobsites }) {
                 count={c.count}
                 total={total}
                 color="bg-amber-400"
-                icon={iconFor(c.icon)}
+                icon={iconFor(c.icon, c.name)}
               />
             ))}
             {byCategory.length === 0 && (

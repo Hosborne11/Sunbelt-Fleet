@@ -396,7 +396,7 @@ export default function DashboardPage() {
                   count={c.count}
                   total={maxCategory}
                   color="bg-amber-400"
-                  icon={iconFor(c.icon)}
+                  icon={iconFor(c.icon, c.name)}
                 />
               ))
             )}
